@@ -1,0 +1,16 @@
+From: Alice Smith <alice@example.com>
+To: Bob Jones <bob@example.com>
+Subject: Lunch tomorrow?
+Date: Mon, 1 Sep 2025 09:00:00 -0400
+Message-ID: <benign-001@example.com>
+Received: from mail.example.com (mail.example.com [10.0.0.1])
+    by mx.example.com with ESMTP id abc123
+    for <bob@example.com>; Mon, 1 Sep 2025 09:00:01 -0400
+Content-Type: text/plain; charset="utf-8"
+
+Hey Bob,
+
+Are you free for lunch tomorrow around noon? Let me know what works.
+
+Thanks,
+Alice

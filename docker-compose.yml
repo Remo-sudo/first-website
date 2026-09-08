@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: phishing
+      POSTGRES_PASSWORD: phishing
+      POSTGRES_DB: phishing_detector
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phishing -d phishing_detector"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PHISHING_DB_URL: postgresql+psycopg://phishing:phishing@db:5432/phishing_detector
+      LOG_LEVEL: INFO
+      LOG_FILE: /app/data/phishing_detector.log
+      ENABLE_EXTERNAL_LOOKUPS: "true"
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      SAFE_BROWSING_API_KEY: ${SAFE_BROWSING_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - app_data:/app/data
+
+volumes:
+  db_data:
+  app_data:
