@@ -1,0 +1,47 @@
+From: "Account Security" <security-alert@mail-secure-updates.com>
+Reply-To: reply-collector@totally-different-domain.ru
+Return-Path: <bounce@another-domain.top>
+To: victim@example.com
+Subject: URGENT!!! Verify your account within 24 hours
+Date: Mon, 1 Sep 2025 09:00:00 -0400
+Message-ID: <phish-001@mail-secure-updates.com>
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=mail-secure-updates.com; dkim=fail; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY1"
+
+--BOUNDARY1
+Content-Type: multipart/alternative; boundary="BOUNDARY2"
+
+--BOUNDARY2
+Content-Type: text/plain; charset="utf-8"
+
+Dear Customer,
+
+We have detected unusual activity on your account. You must verify your
+account and confirm your password within 24 hours or your account will be
+suspended. Click here immediately: http://192.168.1.50/verify
+
+Failure to comply will result in permanent suspension.
+
+--BOUNDARY2
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We have detected unusual activity on your account. You must verify your
+account and confirm your password within 24 hours or your account will be
+suspended.</p>
+<p><a href="http://192.168.1.50/verify">https://www.example-bank.com/account/verify</a></p>
+<p>Also see our <a href="http://bit.ly/2xJk9Q">security policy</a>.</p>
+</body></html>
+
+--BOUNDARY2--
+
+--BOUNDARY1
+Content-Type: application/octet-stream; name="invoice.pdf.exe"
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+VGhpcyBpcyBub3QgYSByZWFsIGV4ZWN1dGFibGUgcGF5bG9hZCwganVzdCB0ZXN0IGJ5dGVzLg==
+
+--BOUNDARY1--
